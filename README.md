@@ -1,0 +1,26 @@
+# han-motion-skills
+
+三个 AI 动态影像 Skill 的 han 优化版合集：圆弧宣传片、代码生成 MV、真乐器编曲。
+
+| Skill | 做什么 | 入口 |
+|---|---|---|
+| [claude-promo](claude-promo/SKILL.md) | Claude 同款圆弧地平线 / 同心圆匹配剪辑宣传片：弧顶锚点、垫图生图、等比校准、锁机位动态、鼓点硬切、QA 体检 | [教程](claude-promo/教程.md) |
+| [music-mv](music-mv/SKILL.md) | 代码逐帧渲染的歌词 MV：Canvas/p5 多画风、歌词卡点、帧渲染合成 | [教程](music-mv/教程.md) |
+| [real-music](real-music/SKILL.md) | CC0 真乐器采样按谱编曲：乐谱脚本、采样拉取、混音与 QA | [教程](real-music/教程.md) |
+
+## han 优化说明（2026-12-15）
+
+本合集基于上游 [wish-motion/skills](https://github.com/wish-motion/skills)（commit `cb36ccb`）优化维护，主要改动：
+
+- 每个 Skill 末尾新增「失败处理与跨平台补强」：网络拉取失败降级、长耗时命令防超时、帧缓存清理、无头 Linux/WSL 兜底、Windows 路径与编码注意事项。
+- 明确外部生图/生视频的交互边界：Skill 不内置付费 API 脚本，无工具时导出结构化提示词清单。
+- 演示 GIF 不入仓（保持仓库轻量），README 图片链回上游仓库。
+- 脚本做过安全审查：外连仅限公开 CDN 字体/库与 CC0 采样源（jsDelivr、VCSL/VSCO-2-CE、bigsoundbank），无密钥、无个人路径、无下载后直接执行未知代码。
+
+## 来源与许可
+
+上游项目 [wish-motion/skills](https://github.com/wish-motion/skills)，作者 Winhao 及贡献者，MIT 许可证。根目录 [LICENSE](LICENSE) 与各 Skill 内 LICENSE/NOTICE 原样保留。优化版由 han 维护，问题反馈请先对照上游版本区分是上游问题还是优化引入的问题。
+
+## 使用
+
+把任一 Skill 目录复制到你的 Agent 技能目录（如 `~/.claude/skills/`），或直接让 Agent 读取对应 `SKILL.md` 按步骤执行。每个 Skill 先跑各自的 `check_env` 环境检查再开工。
