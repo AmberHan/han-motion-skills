@@ -157,6 +157,8 @@ description: 制作 Claude 宣传片同款高节奏几何匹配剪辑短片，�
 | `scripts/blender_common.py` | 通用 Blender 4.x/5.x 辅助库（正交几何锁死、GPU 探测、5.3 避坑、校验叠图、封装） |
 | `scripts/assemble.py` | 通用 `project.json` 驱动 60fps 帧级硬切、跳切字幕、中心推拉、拟音叠加与无缝循环组装器 |
 | `scripts/qa_check.py` | 成片自动化客观验收：首尾循环 PSNR、骤停落差与 LUFS、静帧检测、光流旋向检测与接触表 |
+| `scripts/measure_arc.py` | 脚本化确定性测量（不用目检）：谱通量鼓点、场景检测切点、逐镜弧顶坐标（背景色距边界+抛物线拟合）、逐镜色彩统计、素材池弧顶漂移；先出数据表再按数据调参 |
+| `scripts/assemble_arc.py` | 配置驱动组装：鼓点网格硬切、逐镜弧顶等比缩放+平移校准（绝不拉伸）、调色、压字叠加、BGM 混音；配合 measure_arc.py 迭代修正 |
 | `templates/` | `project-arc.json`、`project-circle.json`、`score_template.py` 与圆弧/同心圆代码镜头模板 |
 
 ## 失败处理与跨平台补强（han 优化版新增）

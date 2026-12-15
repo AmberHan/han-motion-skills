@@ -1,12 +1,13 @@
 # han-motion-skills
 
-三个 AI 动态影像 Skill 的 han 优化版合集：圆弧宣传片、代码生成 MV、真乐器编曲。
+AI 动态影像 Skill 的 han 优化版合集：圆弧宣传片、代码生成 MV、真乐器编曲、抖音音频拆取。
 
 | Skill | 做什么 | 入口 |
 |---|---|---|
-| [claude-promo](claude-promo/SKILL.md) | Claude 同款圆弧地平线 / 同心圆匹配剪辑宣传片：弧顶锚点、垫图生图、等比校准、锁机位动态、鼓点硬切、QA 体检 | [教程](claude-promo/教程.md) |
+| [claude-promo](claude-promo/SKILL.md) | Claude 同款圆弧地平线 / 同心圆匹配剪辑宣传片：弧顶锚点、垫图生图、等比校准、锁机位动态、鼓点硬切、脚本化测量 QA（卡点偏差 / 逐镜弧顶 / 色彩） | [教程](claude-promo/教程.md) |
 | [music-mv](music-mv/SKILL.md) | 代码逐帧渲染的歌词 MV：Canvas/p5 多画风、歌词卡点、帧渲染合成 | [教程](music-mv/教程.md) |
 | [real-music](real-music/SKILL.md) | CC0 真乐器采样按谱编曲：乐谱脚本、采样拉取、混音与 QA | [教程](real-music/教程.md) |
+| [douyin-audio-extract](douyin-audio-extract/SKILL.md) | 抖音分享链接下载视频、拆 BGM、谱通量鼓点分析 | — |
 
 ## han 优化说明（2026-12-15）
 
