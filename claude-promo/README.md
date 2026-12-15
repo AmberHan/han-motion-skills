@@ -125,6 +125,28 @@ python3 scripts/assemble.py project.json --out review/promo_v1.mp4 --qa-sheet re
 python3 scripts/qa_check.py review/promo_v1.mp4 --project project.json --sheet review/qa_v1.jpg --check-spin
 ```
 
+### 城市宣传片推荐路线（assemble_arc + measure_arc）
+
+做鼓点逐点快切的城市/品牌弧线片，推荐新路线，不用上面的旧组装器：完整最小示例（分镜表、提示词、目录结构）见 [examples/minimal-city-promo/](examples/minimal-city-promo/README.md)，前置门槛、达标线、排查表见 [references/06-onboarding-and-troubleshooting.md](references/06-onboarding-and-troubleshooting.md)。
+
+```bash
+# 1. 量鼓点定切点网格；量素材池逐镜弧顶与漂移
+python3 scripts/measure_arc.py --bgm bgm/bgm.wav --out review/beats.json
+python3 scripts/measure_arc.py --pool-dir raw_videos/ --out review/pool_apex.json
+
+# 2. 生成压字 PNG（字体放 fonts/，Noto Serif SC 免费商用）
+python3 scripts/make_text_overlay.py texts.json --out text/
+
+# 3. 配置驱动组装：复制 templates/assemble-arc.example.json 改为 assemble_arc.json
+python3 scripts/assemble_arc.py assemble_arc.json
+
+# 4. 复测成片，把逐镜弧顶偏差填回配置 corrections，重跑第 3 步（迭代 1-2 轮）
+python3 scripts/measure_arc.py --video review/promo.mp4 --bgm bgm/bgm.wav \
+  --cuts 1.367,2.433 --order s01,s02,s01 --duration 20.1 --out review/measure.json
+```
+
+两套路线区别：`assemble_arc.py` 直接吃原始动态、逐镜弧顶校准、压字 PNG，适合城市宣传片；`assemble.py` 吃预处理好的 `shots/`、脚本内渲染跳切字，适合同心圆与三路混排。配置格式不互通。
+
 ---
 
 ## 目录结构
@@ -134,9 +156,10 @@ python3 scripts/qa_check.py review/promo_v1.mp4 --project project.json --sheet r
 | `SKILL.md` | 给 AI Agent 执行的完整 5 步工作流与硬底线规范 |
 | `教程.md` | 给创作者看的大白话保姆级教程 + 全套可直接复制的提示词 |
 | `guides/` | 6 张开箱即用的 `2048×1152` 几何参考底图（圆弧平/中/陡 + 同心圆小/中/同心环） |
-| `references/` | 5 份深度参考手册：设计语法、音乐设计、视觉提示词、Blender/代码规范、组装与 QA |
-| `scripts/` | 11 个跨平台自动化脚本：环境检查、底图生成、音频分析、一刀骤停、CC0 真乐器引擎、自动校准、片段预处理、Blender 辅助库、配置驱动组装器、客观 QA 体检 |
-| `templates/` | 开箱即用的圆弧/同心圆 `project.json`、真乐器乐谱模板、60fps Code-to-Video 镜头模板 |
+| `references/` | 6 份深度参考手册：设计语法、音乐设计、视觉提示词、Blender/代码规范、组装与 QA、上手前置条件/达标线/排查 |
+| `scripts/` | 跨平台自动化脚本：环境检查、底图生成、音频分析、一刀骤停、CC0 真乐器引擎、自动校准、片段预处理、Blender 辅助库、配置驱动组装器、客观 QA 体检、脚本化弧顶/卡点测量、压字 PNG 生成 |
+| `templates/` | 开箱即用的圆弧/同心圆 `project.json`、`assemble_arc` 示例配置、真乐器乐谱模板、60fps Code-to-Video 镜头模板 |
+| `examples/minimal-city-promo/` | 端到端最小示例：示例分镜表、示例提示词、压字清单、目录结构与五步命令 |
 | `LICENSE` / `NOTICE.md` | MIT 开源协议、第三方依赖、CC0 采样来源、推荐开源字体与商标说明 |
 
 ---

@@ -26,6 +26,22 @@ description: Download a Douyin video from a share link and extract its audio/BGM
 下载后记下标题、作者、时长，并把文件改成 ASCII 名再处理，
 避免中文 / emoji 文件名在后续脚本里出问题。
 
+可直接跑的命令序列（先审查第三方代码，再执行；链接换成你的分享链接）：
+
+```bash
+# 1. 拉取并审查下载工具（只看不跑，确认无可疑外连/执行逻辑后再用）
+git clone https://github.com/ga-ven/douyin-wx-video-download.git
+cd douyin-wx-video-download && ls && cat README.md
+#    按该项目 README 的用法传入分享链接下载，得到视频文件后改 ASCII 名：
+mv <下载到的视频文件> ../video.mp4 && cd ..
+
+# 2. 备选路线（成功率低，只作备选）
+yt-dlp "<抖音分享链接>" -o video.mp4
+
+# 3. 核对文件信息
+ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4
+```
+
 ## 拆音频与鼓点
 
 ```bash

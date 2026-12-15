@@ -25,3 +25,14 @@ AI 动态影像 Skill 的 han 优化版合集：圆弧宣传片、代码生成 M
 ## 使用
 
 把任一 Skill 目录复制到你的 Agent 技能目录（如 `~/.claude/skills/`），或直接让 Agent 读取对应 `SKILL.md` 按步骤执行。每个 Skill 先跑各自的 `check_env` 环境检查再开工。
+
+### 第一次用 claude-promo 做城市宣传片（第一步干什么）
+
+```bash
+git clone https://github.com/AmberHan/han-motion-skills.git
+cd han-motion-skills
+pip install -r claude-promo/requirements.txt   # Python 3.9+，另需 FFmpeg 在 PATH 里
+python3 claude-promo/scripts/check_env.py       # 无 ✗ 再开工
+```
+
+然后照 [端到端最小示例](claude-promo/examples/minimal-city-promo/README.md) 走：示例分镜表、示例提示词、目录结构、五步命令都在里面。前置门槛（生图/生视频账号、点数预算、字体、配乐版权）、验收达标线和报错排查见 [上手与排查](claude-promo/references/06-onboarding-and-troubleshooting.md)。注意：本合集不内置付费生图/生视频 API，Flow 等平台没有官方 API，需自备账号手动生成或用驱动浏览器登录态的工具。

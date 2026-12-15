@@ -159,7 +159,10 @@ description: 制作 Claude 宣传片同款高节奏几何匹配剪辑短片，�
 | `scripts/qa_check.py` | 成片自动化客观验收：首尾循环 PSNR、骤停落差与 LUFS、静帧检测、光流旋向检测与接触表 |
 | `scripts/measure_arc.py` | 脚本化确定性测量（不用目检）：谱通量鼓点、场景检测切点、逐镜弧顶坐标（背景色距边界+抛物线拟合）、逐镜色彩统计、素材池弧顶漂移；先出数据表再按数据调参 |
 | `scripts/assemble_arc.py` | 配置驱动组装：鼓点网格硬切、逐镜弧顶等比缩放+平移校准（绝不拉伸）、调色、压字叠加、BGM 混音；配合 measure_arc.py 迭代修正 |
-| `templates/` | `project-arc.json`、`project-circle.json`、`score_template.py` 与圆弧/同心圆代码镜头模板 |
+| `scripts/make_text_overlay.py` | 压字 PNG 生成：texts.json 清单 → 透明 1920x1080 顶部衬线压字（地名·物名+英文小字/落版大字），供 assemble_arc.py 的 text_dir |
+| `templates/` | `project-arc.json`、`project-circle.json`、`assemble-arc.example.json`（字段注释齐全）、`score_template.py` 与圆弧/同心圆代码镜头模板 |
+| `examples/minimal-city-promo/` | 端到端最小示例：示例分镜表、示例提示词、压字清单、目录结构与五步命令；新用户先照这个走 |
+| `references/06-onboarding-and-troubleshooting.md` | 前置条件与门槛（账号通道/点数/环境/版权/适用范围）、两套组装路线选择、验收达标线、报错排查症状对照表 |
 
 ## 失败处理与跨平台补强（han 优化版新增）
 

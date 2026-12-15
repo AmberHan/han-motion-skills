@@ -143,6 +143,10 @@ if __name__ == "__main__":
     out = {}
     if a.pool_dir:
         out["pool"] = measure_pool(a.pool_dir)
+    if a.bgm and not a.video:
+        out["beats"] = beats(a.bgm)
+        print("beats", len(out["beats"]),
+              " ".join("%.3f" % b["t"] for b in out["beats"]))
     if a.video and a.bgm:
         bounds = order = None
         if a.cuts:
