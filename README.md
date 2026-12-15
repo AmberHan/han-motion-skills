@@ -9,6 +9,10 @@ AI 动态影像 Skill 的 han 优化版合集：圆弧宣传片、代码生成 M
 | [real-music](real-music/SKILL.md) | CC0 真乐器采样按谱编曲：乐谱脚本、采样拉取、混音与 QA | [教程](real-music/教程.md) |
 | [douyin-audio-extract](douyin-audio-extract/SKILL.md) | 抖音分享链接下载视频、拆 BGM、谱通量鼓点分析 | — |
 
+## 关注与更新
+
+微信公众号「**每日AI补给站**」：AI 城市宣传片成片与制作拆解、Skill 更新说明，以及每日 AI 资讯、羊毛和面经。在微信里搜「每日AI补给站」即可关注；关注后私信「宣传片」，可获取本仓库地址与使用入口。
+
 ## han 优化说明（2026-12-15）
 
 本合集基于上游 [wish-motion/skills](https://github.com/wish-motion/skills)（commit `cb36ccb`）优化维护，主要改动：
